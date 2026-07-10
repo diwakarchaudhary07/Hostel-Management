@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: linear-gradient(135deg, #4f46e5, #0f172a); color: #fff; }
+        .wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .card { width: 100%; max-width: 420px; background: white; color: #333; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+        .title { margin-top: 0; font-size: 24px; }
+        .field { margin-bottom: 14px; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #4f46e5; color: white; cursor: pointer; }
+        .links { margin-top: 12px; font-size: 14px; }
+        .message { margin-bottom: 12px; padding: 10px; border-radius: 8px; }
+        .error { background: #fee2e2; color: #b91c1c; }
+        .success { background: #dcfce7; color: #166534; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="card">
+        <h2 class="title">Sign in</h2>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <div class="field">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <div class="links">
+            <a href="{% url 'forgot_password' %}">Forgot password?</a> |
+            <a href="{% url 'register' %}">Register (Admin only)</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

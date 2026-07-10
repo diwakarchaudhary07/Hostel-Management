@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register User</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f7fb; color: #333; }
+        .wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .card { width: 100%; max-width: 480px; background: white; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .field { margin-bottom: 12px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; border: none; border-radius: 8px; background: #0f766e; color: white; cursor: pointer; }
+        .message { margin-bottom: 12px; padding: 10px; border-radius: 8px; }
+        .error { background: #fee2e2; color: #b91c1c; }
+        .success { background: #dcfce7; color: #166534; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="card">
+        <h2>Create New User</h2>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <div class="field"><input type="text" name="first_name" placeholder="First name" required></div>
+            <div class="field"><input type="text" name="last_name" placeholder="Last name" required></div>
+            <div class="field"><input type="email" name="email" placeholder="Email" required></div>
+            <div class="field">
+                <select name="role">
+                    <option value="admin">Admin</option>
+                    <option value="staff">Staff</option>
+                    <option value="student">Student</option>
+                </select>
+            </div>
+            <div class="field"><input type="password" name="password" placeholder="Password" required></div>
+            <div class="field"><input type="password" name="confirm_password" placeholder="Confirm password" required></div>
+            <button type="submit">Create User</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
