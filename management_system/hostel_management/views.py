@@ -7,13 +7,167 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import send_mail
 from django.db.models import Sum
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render, get_object_or_404
 from django.urls import reverse
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from django.utils import timezone
 
 from .models import Complaint, Notice, Room, Staff, Student, Visitor, CustomUser
+
+
+@login_required(login_url='login')
+def student_list(request):
+    students = Student.objects.all().order_by('-admission_date')
+
+    # Filters from GET params
+    name = request.GET.get('name', '').strip()
+    enrollment = request.GET.get('enrollment', '').strip()
+    dob = request.GET.get('dob', '').strip()
+    mobile = request.GET.get('mobile', '').strip()
+    admission = request.GET.get('admission', '').strip()
+
+    if name:
+        students = students.filter(student_name__icontains=name)
+    if enrollment:
+        students = students.filter(enrollment_no__icontains=enrollment)
+    if dob:
+        # expect yyyy-mm-dd
+        students = students.filter(dob=dob)
+    if mobile:
+        students = students.filter(mobile_no__icontains=mobile)
+    if admission:
+        students = students.filter(admission_date=admission)
+
+    return render(request, 'hostel_management/students_list.html', {
+        'students': students,
+        'user_role': request.user.role if hasattr(request.user, 'role') else 'student',
+        'filters': {
+            'name': name,
+            'enrollment': enrollment,
+            'dob': dob,
+            'mobile': mobile,
+            'admission': admission,
+        }
+    })
+
+
+@login_required(login_url='login')
+def student_add(request):
+    if request.method == 'POST':
+        student_name = request.POST.get('student_name', '').strip()
+        enrollment_no = request.POST.get('enrollment_no', '').strip()
+        email = request.POST.get('email', '').strip()
+        mobile_no = request.POST.get('mobile_no', '').strip()
+        gender = request.POST.get('gender', '')
+        dob = request.POST.get('dob', '')
+        course = request.POST.get('course', '').strip()
+        year = request.POST.get('year', '').strip()
+        address = request.POST.get('address', '').strip()
+        parent_name = request.POST.get('parent_name', '').strip()
+        parent_mobile = request.POST.get('parent_mobile', '').strip()
+        profile_image = request.FILES.get('profile_image')
+        room_number = request.POST.get('room_number', '').strip()
+        admission_date = request.POST.get('admission_date', '')
+        status = request.POST.get('status', 'Active')
+
+        if not student_name or not enrollment_no or not email:
+            messages.error(request, 'Student name, enrollment number, and email are required.')
+        elif Student.objects.filter(enrollment_no__iexact=enrollment_no).exists():
+            messages.error(request, 'Enrollment number already exists.')
+        elif Student.objects.filter(email__iexact=email).exists():
+            messages.error(request, 'A student with that email already exists.')
+        else:
+            student = Student(
+                student_name=student_name,
+                enrollment_no=enrollment_no,
+                email=email,
+                mobile_no=mobile_no,
+                gender=gender,
+                course=course,
+                year=year,
+                address=address,
+                parent_name=parent_name,
+                parent_mobile=parent_mobile,
+                profile_image=profile_image,
+                room_number=room_number,
+                status=status,
+            )
+            if dob:
+                student.dob = dob
+            if admission_date:
+                student.admission_date = admission_date
+            student.save()
+            messages.success(request, 'Student record created successfully.')
+            return redirect('student_list')
+
+    return render(request, 'hostel_management/student_form.html', {
+        'user_role': request.user.role if hasattr(request.user, 'role') else 'student',
+    })
+
+
+@login_required(login_url='login')
+def student_edit(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+    if request.method == 'POST':
+        student_name = request.POST.get('student_name', '').strip()
+        enrollment_no = request.POST.get('enrollment_no', '').strip()
+        email = request.POST.get('email', '').strip()
+        mobile_no = request.POST.get('mobile_no', '').strip()
+        gender = request.POST.get('gender', '')
+        dob = request.POST.get('dob', '')
+        course = request.POST.get('course', '').strip()
+        year = request.POST.get('year', '').strip()
+        address = request.POST.get('address', '').strip()
+        parent_name = request.POST.get('parent_name', '').strip()
+        parent_mobile = request.POST.get('parent_mobile', '').strip()
+        profile_image = request.FILES.get('profile_image')
+        room_number = request.POST.get('room_number', '').strip()
+        admission_date = request.POST.get('admission_date', '')
+        status = request.POST.get('status', 'Active')
+
+        if not student_name:
+            messages.error(request, 'Student name is required.')
+        else:
+            student.student_name = student_name
+            student.enrollment_no = enrollment_no or student.enrollment_no
+            student.email = email or student.email
+            student.mobile_no = mobile_no
+            student.gender = gender
+            student.course = course
+            student.year = year
+            student.address = address
+            student.parent_name = parent_name
+            student.parent_mobile = parent_mobile
+            if profile_image:
+                student.profile_image = profile_image
+            student.room_number = room_number
+            if dob:
+                student.dob = dob
+            if admission_date:
+                student.admission_date = admission_date
+            student.status = status
+            student.save()
+            messages.success(request, 'Student record updated successfully.')
+            return redirect('student_list')
+
+    return render(request, 'hostel_management/student_form.html', {
+        'user_role': request.user.role if hasattr(request.user, 'role') else 'student',
+        'student': student,
+    })
+
+
+@login_required(login_url='login')
+def student_delete(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+    if request.method == 'POST':
+        student.delete()
+        messages.success(request, 'Student record deleted.')
+        return redirect('student_list')
+    # For safety, render a simple confirmation
+    return render(request, 'hostel_management/student_confirm_delete.html', {
+        'student': student,
+    })
 
 
 @login_required(login_url='login')

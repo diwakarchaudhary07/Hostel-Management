@@ -1,0 +1,15 @@
+{% extends 'hostel_management/base.html' %}
+
+{% block title %}Confirm Delete{% endblock %}
+
+{% block content %}
+    <div class="card p-4 mx-auto" style="max-width: 700px;">
+        <h3>Delete Student</h3>
+        <p>Are you sure you want to delete <strong>{{ student.student_name }}</strong> ({{ student.enrollment_no }})?</p>
+        <form method="post">
+            {% csrf_token %}
+            <a href="{% url 'student_list' %}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+    </div>
+{% endblock %}

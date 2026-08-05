@@ -1,66 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hostel Dashboard</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #f4f7fb; color: #333; }
-        .container { padding: 24px; }
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; margin-bottom: 20px; background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%); border-radius: 16px; color: white; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16); flex-wrap: wrap; gap: 12px; }
-        .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; white-space: nowrap; }
-        .brand img { height: 40px; width: auto; max-width: 100%; display: block; background: transparent; padding: 0; border-radius: 0; }
-        .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-        .nav-links a { color: white; text-decoration: none; font-weight: 600; }
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
-        .card { background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-        .card h3 { margin: 0 0 8px; font-size: 16px; }
-        .card .value { font-size: 24px; font-weight: bold; }
-        .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; margin-top: 20px; }
-        .list { margin: 0; padding: 0; list-style: none; }
-        .list li { padding: 8px 0; border-bottom: 1px solid #eee; }
-        .bar { background: #eaeef5; height: 12px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-        .bar span { display: block; height: 100%; background: #1d4ed8; }
-        .btn { display: inline-block; padding: 8px 12px; border-radius: 8px; background: #f59e0b; color: #111827; text-decoration: none; font-weight: 700; }
-        @media (max-width: 768px) {
-            .navbar { padding: 14px 14px; }
-            .nav-links { width: 100%; justify-content: center; }
-            .brand { flex: 1; }
-        }
-        @media (max-width: 600px) {
-            .navbar { flex-direction: column; align-items: flex-start; }
-            .nav-links { width: 100%; flex-direction: column; align-items: stretch; }
-            .nav-links a { width: 100%; text-align: left; padding: 8px 0; }
-            .brand { width: 100%; justify-content: flex-start; }
-        }
-    </style>
-</head>
-<body>
-<div class="container">
-    <nav class="navbar">
-        <div class="brand">
-            <img src="/static/assets/su logo.jpeg" alt="SU Logo">
-            <span>SU Hostel</span>
-        </div>
-        <div class="nav-links">
-            <a href="{% url 'dashboard' %}">Dashboard</a>
-            {% if user_role == 'admin' %}
-                <a href="/admin/">Manage Records</a>
-            {% elif user_role == 'staff' %}
-                <a href="/admin/">Staff Panel</a>
-            {% else %}
-                <a href="{% url 'dashboard' %}">My Profile</a>
-            {% endif %}
-            <a class="btn" href="{% url 'logout' %}">Logout</a>
-        </div>
-    </nav>
+{% extends 'hostel_management/base.html' %}
 
-    <div style="margin-bottom: 20px;">
+{% block title %}Hostel Dashboard{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
         <h1>{{ dashboard_title }}</h1>
-        <p>Welcome, {{ user_name }} ({{ user_role|title }})</p>
+        <p class="text-muted">Welcome, {{ user_name }} ({{ user_role|title }})</p>
     </div>
 
-    <div class="stats-grid">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mb-4">
         {% for item in statistics %}
         <div class="card">
             <h3>{{ item.title }}</h3>
@@ -113,6 +61,4 @@
             </ul>
         </div>
     </div>
-</div>
-</body>
-</html>
+{% endblock %}

@@ -1,0 +1,50 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-nav">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'dashboard' %}">
+            <img src="/static/assets/su logo.jpeg" alt="SU Logo" class="logo me-2">
+            <span>SU Hostel</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="managementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Management</a>
+                    <ul class="dropdown-menu" aria-labelledby="managementDropdown">
+                        <li><a class="dropdown-item" href="{% url 'student_list' %}">Students</a></li>
+                        <li><a class="dropdown-item" href="#">Hostels</a></li>
+                        <li><a class="dropdown-item" href="#">Rooms</a></li>
+                        <li><a class="dropdown-item" href="#">Bed Allocation</a></li>
+                        <li><a class="dropdown-item" href="#">Fees</a></li>
+                        <li><a class="dropdown-item" href="#">Attendance</a></li>
+                        <li><a class="dropdown-item" href="#">Leave</a></li>
+                        <li><a class="dropdown-item" href="#">Complaints</a></li>
+                        <li><a class="dropdown-item" href="#">Visitors</a></li>
+                        <li><a class="dropdown-item" href="#">Staff</a></li>
+                        <li><a class="dropdown-item" href="#">Notices</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="reportsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Reports</a>
+                    <ul class="dropdown-menu" aria-labelledby="reportsDropdown">
+                        <li><a class="dropdown-item" href="#">Student Report</a></li>
+                        <li><a class="dropdown-item" href="#">Fee Report</a></li>
+                        <li><a class="dropdown-item" href="#">Attendance Report</a></li>
+                        <li><a class="dropdown-item" href="#">Room Report</a></li>
+                        <li><a class="dropdown-item" href="#">Visitor Report</a></li>
+                        <li><a class="dropdown-item" href="#">Complaint Report</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <form class="d-flex" method="get" action="{% url 'student_list' %}">
+                    <input class="form-control form-control-sm search-input" type="search" name="name" placeholder="Search" aria-label="Search" value="{{ filters.name|default:'' }}">
+                    <button class="btn btn-search btn-sm" type="submit">Search</button>
+                </form>
+                <a class="btn btn-outline-light btn-sm" href="#">Profile</a>
+            </div>
+        </div>
+    </div>
+</nav>
