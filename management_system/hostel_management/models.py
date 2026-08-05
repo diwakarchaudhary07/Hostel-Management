@@ -64,15 +64,38 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
 
 
 class Student(models.Model):
+    GENDER_CHOICES = (
+        ('Male', 'Male'),
+        ('Female', 'Female'),
+        ('Other', 'Other'),
+    )
+
+    STATUS_CHOICES = (
+        ('Active', 'Active'),
+        ('Inactive', 'Inactive'),
+        ('Alumni', 'Alumni'),
+    )
+
     FEE_STATUS_CHOICES = (
         ('Paid', 'Paid'),
         ('Pending', 'Pending'),
     )
 
-    name = models.CharField(max_length=150)
+    student_name = models.CharField(max_length=150)
+    enrollment_no = models.CharField(max_length=50, unique=True, blank=True, null=True)
+    email = models.EmailField(unique=True, blank=True, null=True)
+    mobile_no = models.CharField(max_length=20, blank=True)
+    gender = models.CharField(max_length=10, choices=GENDER_CHOICES, blank=True)
+    dob = models.DateField(blank=True, null=True)
+    course = models.CharField(max_length=100, blank=True)
+    year = models.CharField(max_length=20, blank=True)
+    address = models.TextField(blank=True)
+    parent_name = models.CharField(max_length=150, blank=True)
+    parent_mobile = models.CharField(max_length=20, blank=True)
+    profile_image = models.ImageField(upload_to='student_profiles/', blank=True, null=True)
     room_number = models.CharField(max_length=50, blank=True)
-    phone = models.CharField(max_length=20, blank=True)
     admission_date = models.DateField(default=timezone.now)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Active')
     monthly_fee = models.DecimalField(max_digits=8, decimal_places=2, default=0)
     fee_status = models.CharField(max_length=10, choices=FEE_STATUS_CHOICES, default='Pending')
     is_active = models.BooleanField(default=True)
@@ -82,7 +105,7 @@ class Student(models.Model):
         verbose_name_plural = 'Students'
 
     def __str__(self):
-        return self.name
+        return self.student_name
 
 
 class Room(models.Model):

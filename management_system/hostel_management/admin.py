@@ -28,9 +28,9 @@ class CustomUserAdmin(DjangoUserAdmin):
 
 @admin.register(Student)
 class StudentAdmin(admin.ModelAdmin):
-    list_display = ('name', 'room_number', 'phone', 'admission_date', 'fee_status', 'is_active')
-    list_filter = ('fee_status', 'is_active')
-    search_fields = ('name', 'room_number', 'phone')
+    list_display = ('student_name', 'enrollment_no', 'email', 'mobile_no', 'course', 'year', 'status', 'admission_date', 'fee_status', 'is_active')
+    list_filter = ('status', 'fee_status', 'is_active', 'course', 'year')
+    search_fields = ('student_name', 'enrollment_no', 'email', 'mobile_no', 'parent_name')
 
 
 @admin.register(Room)
